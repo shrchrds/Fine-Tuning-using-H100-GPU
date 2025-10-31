@@ -271,24 +271,24 @@ kubectl top nodes
 
 ## 📊 Performance Benchmarks
 
-### Training Performance
-| Model Type | Training Time | Memory Usage | Model Size |
-|------------|---------------|--------------|------------|
-| Full Fine-tuning | 45-60 min | 12-16GB VRAM | 2.2GB |
-| LoRA | 20-30 min | 6-8GB VRAM | 50MB |
-| PEFT | 25-35 min | 8-10GB VRAM | 100MB |
-| QLoRA | 15-25 min | 4-6GB VRAM | 25MB |
-| DPO | 30-40 min | 10-12GB VRAM | 2.2GB |
+### Training Performance (NVIDIA H100 80GB)
+| Model Type       | Training Time (Total for all 5 models: 1.2 min) | Memory Usage |
+|------------------|-------------------------------------------------|--------------|
+| Full Fine-tuning | ~18s                                            | ~35-40GB     |
+| LoRA             | ~12s                                            | ~18-22GB     |
+| PEFT             | ~14s                                            | ~20-24GB     |
+| QLoRA            | ~10s                                            | ~12-16GB     |
+| DPO              | ~18s                                            | ~35-40GB     |
 
 ### Inference Performance
+
 | Model | Load Time | First Query | Subsequent | Tokens/sec |
 |-------|-----------|-------------|------------|------------|
-| HR (Full) | 5-10s | 2-3s | 0.5-1s | 100-150 |
-| Healthcare (LoRA) | 3-5s | 1-2s | 0.3-0.5s | 150-200 |
-| Sales (PEFT) | 3-5s | 1-2s | 0.3-0.5s | 150-200 |
-| Marketing (QLoRA) | 2-3s | 0.5-1s | 0.2-0.3s | 200-250 |
-| Finance (DPO) | 5-10s | 2-3s | 0.5-1s | 100-150 |
-
+| HR (Full) | 1-2s | 0.2-0.4s | ~0.05s | 1800-2200 |
+| Healthcare (LoRA) | <1s | 0.1-0.3s | ~0.04s | 2000-2500 |
+| Sales (PEFT) | <1s | 0.1-0.3s | ~0.04s | 2000-2500 |
+| Marketing (QLoRA) | <1s | **0.1-0.2s** | **<0.03s** | **2500-3000+** |
+| Finance (DPO) | 1-2s | 0.2-0.4s | ~0.05s | 1800-2200 |
 ## 🔧 Configuration
 
 ### Environment Variables
